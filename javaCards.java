@@ -16,6 +16,7 @@ public class HMACApplet extends javacard.framework.Applet
 	final static byte INS_HMAC = (byte) 0x40;
 	final static byte INS_HASHCHAIN = (byte) 0x50;
 	final static byte INS_DEV = (byte) 0x70; // ins_dev already added
+    final static byte INS_MASTER = (byte) 0x70;
 
 	public static void install (byte [] barray, short bOffset, byte bLength) 
 	{
@@ -135,10 +136,10 @@ public class HMACApplet extends javacard.framework.Applet
 			//case 1:Alg_Len = 20; break;
 			//case 2:Alg_Len = 16; break;
 			case 1:Alg_Len = MessageDigest.LENGTH_SHA; break;
-			case 2:Alg_Len = MessageDigest.LENGTH_MD5; break;
+			//case 2:Alg_Len = MessageDigest.LENGTH_MD5; break;
 			//case 3:Alg_Len = MessageDigest.LENGTH_RIPEMD160; break;
 			//case 4:Alg_Len = MessageDigest.LENGTH_SHA_256; break;
-			case 5:Alg_Len = MessageDigest.LENGTH_SHA_384; break;
+			//case 5:Alg_Len = MessageDigest.LENGTH_SHA_384; break;
 			case 6:Alg_Len = MessageDigest.LENGTH_SHA_512; break;
 			default:ISOException.throwIt(ISO7816.SW_WRONG_P1P2);
 		}
@@ -158,10 +159,10 @@ public class HMACApplet extends javacard.framework.Applet
 			//case 1:Alg_Len = 20;BlockSize = 64; break;
 			//case 2:Alg_Len = 16;BlockSize = 64; break;
 			case 1:Alg_Len = MessageDigest.LENGTH_SHA; break;
-			case 2:Alg_Len = MessageDigest.LENGTH_MD5; break;
+			//case 2:Alg_Len = MessageDigest.LENGTH_MD5; break;
 			//case 3:Alg_Len = MessageDigest.LENGTH_RIPEMD160; break;
 			//case 4:Alg_Len = MessageDigest.LENGTH_SHA_256; break;
-			case 5:Alg_Len = MessageDigest.LENGTH_SHA_384; break;
+			//case 5:Alg_Len = MessageDigest.LENGTH_SHA_384; break;
 			case 6:Alg_Len = MessageDigest.LENGTH_SHA_512; break;
 			default:ISOException.throwIt(ISO7816.SW_WRONG_P1P2);
 		}
@@ -225,8 +226,8 @@ public class HMACApplet extends javacard.framework.Applet
 			//case 1:Alg_Len = 20; break;
 			//case 2:Alg_Len = 16; break;
 			case 1:Alg_Len = MessageDigest.LENGTH_SHA; break;
-			case 2:Alg_Len = MessageDigest.LENGTH_MD5; break;
-			case 5:Alg_Len = MessageDigest.LENGTH_SHA_384; break;
+			//case 2:Alg_Len = MessageDigest.LENGTH_MD5; break;
+			//case 5:Alg_Len = MessageDigest.LENGTH_SHA_384; break;
 			case 6:Alg_Len = MessageDigest.LENGTH_SHA_512; break;
 			default:ISOException.throwIt(ISO7816.SW_WRONG_P1P2);
 		}
